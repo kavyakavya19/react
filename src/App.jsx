@@ -1,3 +1,6 @@
+import { useContext } from "react";
+import { AppContext } from "./context/AppContext";
+
 import Header from "./components/layout/header";
 import Navbar from "./components/layout/navbar";
 import Footer from "./components/layout/footer";
@@ -7,8 +10,10 @@ import Dashboard from "./components/sections/dashboard";
 import Container from "./components/common/container";
 
 const App = () => {
+  const { state } = useContext(AppContext);
+
   return (
-    <>
+    <div className={state.theme === "dark" ? "dark" : "light"}>
       <Header />
       <Navbar />
 
@@ -19,7 +24,7 @@ const App = () => {
       </Container>
 
       <Footer />
-    </>
+    </div>
   );
 };
 

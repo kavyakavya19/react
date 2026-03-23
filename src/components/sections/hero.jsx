@@ -1,21 +1,53 @@
-import Button from "../ui/button";
+import { useContext } from "react";
+import { AppContext } from "../../context/AppContext";
 
-const Hero = () => {
+
+const DashboardForm = () => {
   return (
-    <section style={{ padding: "40px", textAlign: "center" }}>
-      <h2>Welcome to React App</h2>
-      <p>Build modern UI easily</p>
-      <Button text="Get Started" />
+    <section style={{ padding: "20px", textAlign: "center" }}>
+      <h2>Dashboard Form</h2>
+
+      <input
+        placeholder="Enter something..."
+        style={{ padding: "8px", marginBottom: "10px" }}
+      />
+
+      <br />
+
+      <button>Submit</button>
     </section>
   );
 };
 
 
-export default Hero;
-const styles = {
-  hero: {
-    textAlign: "center",
-    marginTop: "60px",
-    marginBottom: "40px"
-  }
+const DashboardContent = () => {
+  const { state, dispatch } = useContext(AppContext);
+
+  return (
+    <div style={{ textAlign: "center", marginTop: "20px" }}>
+      <h2>Dashboard</h2>
+
+      <p>User: {state.user || "Guest"}</p>
+      <p>Count: {state.count}</p>
+
+      <button onClick={() => dispatch({ type: "INCREMENT" })}>
+        +
+      </button>
+
+      <button onClick={() => dispatch({ type: "DECREMENT" })}>
+        -
+      </button>
+    </div>
+  );
 };
+
+const Dashboard = () => {
+  return (
+    <>
+      <DashboardForm />
+      <DashboardContent />
+    </>
+  );
+};
+
+export default Dashboard;

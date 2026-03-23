@@ -1,4 +1,8 @@
-const Navbar = () => {
+import { useContext } from "react";
+import { AppContext } from "../../context/AppContext";
+
+
+const NavbarLinks = () => {
   return (
     <nav style={styles.nav}>
       <div style={styles.container}>
@@ -14,12 +18,53 @@ const Navbar = () => {
   );
 };
 
+
+const NavbarActions = () => {
+  const { state, dispatch } = useContext(AppContext);
+
+  return (
+    <nav style={styles.actionsNav}>
+      <h2>My App</h2>
+
+      <div style={{ display: "flex", gap: "10px" }}>
+        <button onClick={() => dispatch({ type: "TOGGLE_THEME" })}>
+          {state.theme}
+        </button>
+
+        {state.user ? (
+          <button onClick={() => dispatch({ type: "LOGOUT" })}>
+            Logout
+          </button>
+        ) : (
+          <button onClick={() =>
+            dispatch({ type: "LOGIN", payload: "Kavya" })
+          }>
+            Login
+          </button>
+        )}
+      </div>
+
+      <p>User: {state.user || "Guest"}</p>
+    </nav>
+  );
+};
+
+const Navbar = () => {
+  return (
+    <>
+      <NavbarLinks />
+      <NavbarActions />
+    </>
+  );
+};
+
 export default Navbar;
+
 
 const styles = {
   nav: {
     background: "#ffffff",
-    borderBottom: "1px solid #e5e7eb"
+    borderBottom: "1px solid #6d717a"
   },
   container: {
     maxWidth: "1100px",
@@ -30,11 +75,15 @@ const styles = {
     alignItems: "center"
   },
   logo: {
-    color: "#4f46e5",
+    color: "#433cd6",
     margin: 0
   },
   links: {
     display: "flex",
     gap: "25px"
+  },
+  actionsNav: {
+    padding: "10px",
+    textAlign: "center"
   }
 };
